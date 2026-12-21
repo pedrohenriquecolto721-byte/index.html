@@ -1,275 +1,162 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Natal, Família</title>
-  <style>
-    :root {
-      --gold: #e6b84c;
-      --cream: #f4f1ea;
-      --ink: #2b2b2b;
-      --red: #b83227;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100dvh;
-      font-family: Georgia, "Times New Roman", serif;
-      background: #142238;
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-    .scene {
-      position: relative;
-      min-height: 100dvh;
-      padding: 28px 18px 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      text-align: center;
-    }
-    .hero-sky {
-      background: linear-gradient(180deg, #b8c9dc 0%, #dce4ee 62%, #eef2f6 100%);
-      overflow: hidden;
-    }
-    .night-sky {
-      background: radial-gradient(circle at 50% 24%, #3c547d 0%, #1b2842 70%);
-      color: #fff;
-    }
-    .letter-stage {
-      background:
-        radial-gradient(circle at 50% 18%, rgba(255,233,170,0.55), transparent 55%),
-        linear-gradient(180deg, #f6f4ef 0%, #ece8df 100%);
-    }
-    canvas.snow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-    }
-    .star-wrap {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      display: grid;
-      place-items: center;
-      z-index: 5;
-    }
-    .star-rays {
-      position: absolute;
-      inset: -26px;
-      border-radius: 50%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(245, 206, 108, 0.35) 0deg 8deg,
-        transparent 8deg 24deg
-      );
-      -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 72%);
-      mask-image: radial-gradient(circle, #000 18%, transparent 72%);
-      animation: spinRays 24s linear infinite;
-    }
-    @keyframes spinRays { to { transform: rotate(360deg); } }
-    .star-3d {
-      width: 86px;
-      height: 86px;
-      background: linear-gradient(135deg, #ffe38a 0%, #dfa635 55%, #b87b16 100%);
-      clip-path: polygon(50% 0%, 62% 35%, 100% 38%, 70% 60%, 80% 98%, 50% 76%, 20% 98%, 30% 60%, 0% 38%, 38% 35%);
-      filter: drop-shadow(0 10px 18px rgba(196, 146, 38, 0.45));
-      animation: starDrop 3.2s ease-in-out infinite;
-    }
-    @keyframes starDrop {
-      0% { transform: translateY(-46px) scale(0.88); }
-      55% { transform: translateY(10px) scale(1.05); }
-      100% { transform: translateY(-46px) scale(0.88); }
-    }
-    .tree-svg { width: min(320px, 86vw); height: auto; z-index: 4; }
-    .italic-sub { font-style: italic; font-size: 1.25rem; letter-spacing: 0.02em; }
-    .names { font-size: clamp(2.1rem, 8vw, 3.2rem); font-weight: 500; }
-    .counter-box {
-      width: min(420px, 94vw);
-      background: rgba(255,255,255,0.78);
-      backdrop-filter: blur(8px);
-      border-radius: 22px;
-      padding: 22px 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
-      z-index: 5;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin: 14px 0 10px;
-      position: relative;
-    }
-    .grid-3 > div:not(:last-child) { border-right: 1px solid rgba(0,0,0,0.12); }
-    .num { font-size: 2.3rem; line-height: 1.05; }
-    .lbl { font-family: system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; color: #666; }
-    .clock { font-style: italic; color: #555; margin-top: 6px; }
-    .envelope {
-      position: relative;
-      width: min(340px, 90vw);
-      background: #e9e2d3;
-      border-radius: 14px;
-      padding: 22px;
-      border: 2px dashed rgba(184, 50, 39, 0.45);
-      box-shadow: 0 16px 34px rgba(0,0,0,0.12);
-      cursor: pointer;
-      z-index: 5;
-    }
-    .ribbon {
-      position: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .letter-body {
-      display: none;
-      margin-top: 14px;
-      text-align: left;
-      line-height: 1.65;
-      font-size: 1rem;
-      border-top: 1px solid rgba(0,0,0,0.12);
-      padding-top: 14px;
-    }
-    .envelope.open .letter-body { display: block; }
-    .music-btn {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 16px;
-      background: rgba(255,250,240,0.92);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a19">
+<title>Feliz Natal, Família!</title>
+<style>
+:root{--gold:#f8d77b;--cream:#fff5dc;--red:#b92f3e;--green:#0d4938}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:#071a19}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 25%,#174638 0,#0b2925 42%,#061513 100%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.scene{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;padding:35px 16px 0;isolation:isolate}
+.glow{position:absolute;width:min(90vw,700px);height:600px;top:70px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,218,130,.13),transparent 68%);z-index:-1}
+header{text-align:center;max-width:800px;margin:0 auto 8px;z-index:2}
+.kicker{font:12px/1.5 Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#e7c982}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.05;margin:10px 0;color:#fff1c8;text-shadow:0 3px 0 #8b5d2c,0 0 28px #f8d77b55;font-weight:normal}
+.subtitle{font-size:clamp(15px,2.5vw,19px);color:#e5dec9;margin:0}
+.stage{width:min(100%,650px);height:570px;position:relative;display:flex;justify-content:center;align-items:flex-end;margin-top:8px}
+.tree-wrap{position:relative;width:360px;height:520px;max-width:90vw}
+.tree-shadow{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:340px;height:34px;border-radius:50%;background:#020b0a;filter:blur(11px)}
+.trunk{position:absolute;z-index:1;bottom:20px;left:calc(50% - 23px);width:46px;height:82px;border-radius:8px;background:linear-gradient(90deg,#482718,#9a6035 35%,#63391f 72%,#321b13);box-shadow:inset 5px 0 8px #d18a4c44}
+.tier{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(105deg,#073526 0%,#0d6343 28%,#168054 48%,#075034 72%,#032b20 100%);filter:drop-shadow(0 8px 5px #020d0a);border-bottom:2px solid #c4a45b}
+.tier:after{content:"";position:absolute;inset:8% 12% 4%;background:repeating-linear-gradient(155deg,transparent 0 12px,#b6d49b15 13px 15px,transparent 16px 25px);clip-path:inherit}
+.t1{width:170px;height:170px;bottom:294px;z-index:4}
+.t2{width:250px;height:220px;bottom:190px;z-index:3}
+.t3{width:330px;height:260px;bottom:65px;z-index:2}
+.garland{position:absolute;z-index:6;left:50%;transform:translateX(-50%);height:38px;border-bottom:3px solid #e5c16a;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 4px #f5d77b)}
+.g1{width:135px;bottom:350px}.g2{width:205px;bottom:255px}.g3{width:270px;bottom:145px}
+.star{position:absolute;z-index:12;left:50%;top:-65px;width:68px;height:68px;transform:translateX(-50%);filter:drop-shadow(0 0 9px #ffe89a) drop-shadow(0 0 22px #ffc84a);opacity:0}
+.star svg{width:100%;height:100%;overflow:visible}
+.star.land{animation:starFall 3.4s cubic-bezier(.2,.78,.22,1) .6s forwards}
+@keyframes starFall{0%{top:-70px;opacity:0;transform:translateX(-50%) rotate(-35deg) scale(.65)}12%{opacity:1}75%{top:22px;transform:translateX(-50%) rotate(370deg) scale(1.12)}88%{top:4px;transform:translateX(-50%) rotate(355deg) scale(.96)}100%{top:10px;opacity:1;transform:translateX(-50%) rotate(360deg) scale(1)}}
+.ornament{position:absolute;z-index:8;width:29px;height:29px;border-radius:50%;border:2px solid #f7e1a3;box-shadow:inset -5px -5px 8px #0007,inset 4px 4px 6px #ffffff77,0 0 10px #ffe6a055;cursor:pointer;transition:transform .2s,filter .2s}
+.ornament:before{content:"";position:absolute;width:8px;height:5px;border:1px solid #e8cb7d;border-bottom:0;border-radius:4px 4px 0 0;left:8px;top:-7px}
+.ornament:hover{transform:scale(1.23);filter:brightness(1.25)}
+.red{background:radial-gradient(circle at 30% 25%,#ffb1a0,#d53b4c 38%,#771528)}
+.gold{background:radial-gradient(circle at 30% 25%,#fff6b8,#e6b843 45%,#98621a)}
+.blue{background:radial-gradient(circle at 30% 25%,#c8f5ff,#368eb0 45%,#12415d)}
+.ornament.o1{left:calc(50% - 13px);bottom:320px}.o2{left:calc(50% - 73px);bottom:285px}.o3{left:calc(50% + 55px);bottom:278px}.o4{left:calc(50% - 120px);bottom:222px}.o5{left:calc(50% + 94px);bottom:215px}.o6{left:calc(50% - 42px);bottom:205px}.o7{left:calc(50% - 145px);bottom:150px}.o8{left:calc(50% + 125px);bottom:145px}.o9{left:calc(50% + 5px);bottom:135px}.o10{left:calc(50% - 80px);bottom:105px}
+.light{position:absolute;z-index:7;width:7px;height:7px;border-radius:50%;background:#ffe99b;box-shadow:0 0 10px 3px #ffdf70;animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.l1{left:42%;bottom:330px}.l2{left:62%;bottom:300px;animation-delay:.5s}.l3{left:31%;bottom:240px;animation-delay:.8s}.l4{left:70%;bottom:185px;animation-delay:.2s}.l5{left:49%;bottom:160px;animation-delay:1s}.l6{left:25%;bottom:130px;animation-delay:.4s}.l7{left:77%;bottom:120px;animation-delay:.9s}
+.gifts{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:390px;max-width:100%;height:110px;z-index:9;display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.gift{position:relative;cursor:pointer;border:0;padding:0;width:66px;height:57px;border-radius:3px;background:linear-gradient(100deg,#9c2634,#d74a51 55%,#8e1d2b);box-shadow:0 7px 12px #020a08;transition:transform .2s}
+.gift:nth-child(2n){height:73px;background:linear-gradient(100deg,#b28a32,#f2d078 55%,#93651f)}
+.gift:nth-child(3n){height:48px;background:linear-gradient(100deg,#07523e,#16815a 55%,#06402f)}
+.gift:before{content:"";position:absolute;left:43%;top:0;width:13px;height:100%;background:#f4d889;box-shadow:0 0 5px #fff3}
+.gift:after{content:"";position:absolute;left:34%;top:-10px;width:32%;height:13px;border:4px solid #f5d889;border-radius:50% 50% 0 50%;transform:rotate(20deg)}
+.gift:hover{transform:translateY(-7px) scale(1.04)}
+.snow-ground{position:absolute;bottom:0;left:0;width:100%;height:80px;z-index:7;background:linear-gradient(180deg,#e9f2e9,#b8d0c9);border-radius:50% 50% 0 0 / 22% 22% 0 0;box-shadow:0 -8px 30px #d8eee455}
+.snow-ground:before{content:"";position:absolute;top:10px;left:10%;width:80%;height:25px;border-radius:50%;background:#fff;filter:blur(12px)}
+.hint{z-index:10;margin:0 0 15px;font:12px Arial,sans-serif;letter-spacing:1px;color:#d8d4c2;text-align:center}
+.letter{width:min(92%,680px);margin:24px auto 45px;padding:30px 26px;border:1px solid #d6b86c88;border-radius:14px;background:linear-gradient(135deg,#fff8e8,#f2e4c6);color:#493321;box-shadow:0 15px 45px #0005;text-align:center;position:relative;z-index:2}
+.letter:before{content:"";position:absolute;inset:8px;border:1px solid #c7a65e88;border-radius:9px;pointer-events:none}
+.letter h2{font-size:clamp(24px,5vw,34px);font-weight:normal;color:#8d2733;margin:0 0 15px}
+.letter p{font-size:17px;line-height:1.75;margin:10px 0}
+.signature{font-style:italic;color:#8b5d2c;margin-top:18px!important}
+footer{font:11px Arial,sans-serif;color:#c7c9b8;letter-spacing:2px;text-align:center;padding:0 10px 24px;z-index:2}
+.modal{position:fixed;inset:0;z-index:30;background:#020b0bd9;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}
+.modal.show{display:flex}
+.modal-card{max-width:470px;width:100%;background:linear-gradient(145deg,#fff9e9,#ead9b5);color:#493321;border:2px solid #d7b86b;border-radius:16px;padding:32px 25px;text-align:center;box-shadow:0 20px 80px #0009;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.modal-card h3{font-size:27px;color:#982d3a;font-weight:normal;margin:0 0 14px}
+.modal-card p{font-size:17px;line-height:1.7;margin:0 0 22px}
+.close{border:0;background:#174b39;color:#fff4d8;padding:11px 23px;border-radius:30px;font:14px Arial,sans-serif;cursor:pointer}
+@media(max-width:430px){.stage{height:520px}.tree-wrap{transform:scale(.88);transform-origin:bottom center;margin-bottom:-5px}.gifts{transform:translateX(-50%) scale(.88);transform-origin:bottom center}.letter{padding:25px 19px}.letter p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <button class="music-btn" id="musicBtn" type="button">♪ Música de Natal</button>
-  <canvas class="snow" id="snow"></canvas>
-
-  <section class="scene hero-sky">
-    <div class="star-wrap"><div class="star-rays"></div><div class="star-3d"></div></div>
-    <svg class="tree-svg" viewBox="0 0 320 280" aria-hidden="true">
-      <rect x="142" y="218" width="36" height="46" rx="5" fill="#7d5339" />
-      <path d="M160 22 C110 75, 86 112, 54 148 C96 146, 108 140, 122 135 C78 175, 52 198, 26 226 C95 224, 132 216, 160 212 C188 216, 225 224, 294 226 C268 198, 242 175, 198 135 C212 140, 224 146, 266 148 C234 112, 210 75, 160 22 Z" fill="#2f6b3d" />
-      <path d="M160 44 C126 95, 105 135, 76 214 L244 214 C215 135, 194 95, 160 44 Z" fill="#3f824b" opacity="0.55" />
-    </svg>
-  </section>
-
-  <section class="scene night-sky">
-    <p class="italic-sub">Uma árvore personalizada com os nossos momentos juntos</p>
-    <div class="star-wrap"><div class="star-rays"></div><div class="star-3d"></div></div>
-    <p class="italic-sub">Feliz Natal, família</p>
-    <div class="names">Pedro &amp; Família</div>
-  </section>
-
-  <section class="scene letter-stage">
-    <div class="star-wrap"><div class="star-rays"></div><div class="star-3d"></div></div>
-    <div class="counter-box">
-      <p class="italic-sub">Nossa estrela brilha há</p>
-      <div class="grid-3">
-        <div><div class="num" id="yrs">0</div><div class="lbl">ANOS</div></div>
-        <div><div class="num" id="mos">0</div><div class="lbl">MESES</div></div>
-        <div><div class="num" id="dys">0</div><div class="lbl">DIA</div></div>
-      </div>
-      <div class="clock" id="clock">e contando 00:00:00</div>
-      <p class="clock">desde 25 de dezembro de 2020</p>
-    </div>
-
-    <div class="envelope" id="envelope">
-      <div class="ribbon">Toque para abrir a carta</div>
-      <p class="italic-sub">Para toda a família</p>
-      <div class="letter-body">
-        Que este Natal reúna o que mais importa: saúde, paz, perdão e presença.
-        Mesmo na correria do ano, cada encontro com vocês continua sendo o meu
-        melhor lugar. Feliz Natal e um excelente Ano Novo!
-      </div>
-    </div>
-  </section>
-
-  <script>
-    // Troque esta data para o marco da sua família (AAAA, M-1, D)
-    const startDate = new Date(2020, 11, 25, 0, 0, 0);
-    function tickClock() {
-      const now = new Date();
-      let diff = Math.max(0, now - startDate);
-      const totalDays = Math.floor(diff / 86400000);
-      document.getElementById("yrs").textContent = Math.floor(totalDays / 365);
-      document.getElementById("mos").textContent = Math.floor((totalDays % 365) / 30);
-      document.getElementById("dys").textContent = (totalDays % 365) % 30;
-      const pad = (n) => String(n).padStart(2, "0");
-      document.getElementById("clock").textContent =
-        `e contando ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    }
-    tickClock();
-    setInterval(tickClock, 1000);
-
-    document.getElementById("envelope").addEventListener("click", (e) => {
-      e.currentTarget.classList.toggle("open");
-    });
-
-    const canvas = document.getElementById("snow");
-    const ctx = canvas.getContext("2d");
-    let flakes = [];
-    function resizeSnow() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      flakes = Array.from({ length: 55 }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 1.4 + Math.random() * 2.6,
-        v: 0.7 + Math.random() * 1.4
-      }));
-    }
-    resizeSnow();
-    window.addEventListener("resize", resizeSnow);
-
-    function drawSnow() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      for (const f of flakes) {
-        f.y += f.v;
-        if (f.y > canvas.height) { f.y = -8; f.x = Math.random() * canvas.width; }
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(drawSnow);
-    }
-    drawSnow();
-
-    let audioCtx = null, playing = false, timer = null;
-    const notes = [392, 523.25, 523.25, 587.33, 523.25, 659.25, 587.33];
-    function playNotes(i = 0) {
-      if (!playing || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = notes[i % notes.length];
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.48);
-      timer = setTimeout(() => playNotes(i + 1), 540);
-    }
-    document.getElementById("musicBtn").addEventListener("click", async (e) => {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") await audioCtx.resume();
-      playing = !playing;
-      e.currentTarget.textContent = playing ? "❚❚ Pausar música" : "♪ Música de Natal";
-      if (playing) playNotes(); else clearTimeout(timer);
-    });
-  </script>
+<canvas id="snow"></canvas>
+<main class="scene">
+<div class="glow"></div>
+<header>
+<div class="kicker">Uma noite de amor, união e esperança</div>
+<h1>Feliz Natal, Família!</h1>
+<p class="subtitle">Que a magia desta noite ilumine cada coração.</p>
+</header>
+<section class="stage" aria-label="Árvore de Natal decorada. Clique nos enfeites e presentes para abrir mensagens.">
+<div class="tree-wrap">
+<div class="star land" aria-label="Estrela dourada"><svg viewBox="0 0 100 100"><defs><linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffde0"/><stop offset=".35" stop-color="#ffe68a"/><stop offset=".7" stop-color="#d99a2e"/><stop offset="1" stop-color="#fff1ad"/></linearGradient></defs><path d="M50 3 61 36 96 37 68 58 78 93 50 72 22 93 32 58 4 37 39 36Z" fill="url(#starGold)" stroke="#fff4c5" stroke-width="2"/><path d="m50 3 0 69 28 21-10-35 28-21-35-1Z" fill="#fff4b2" opacity=".22"/></svg></div>
+<div class="tree-shadow"></div><div class="trunk"></div>
+<div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div>
+<div class="garland g1"></div><div class="garland g2"></div><div class="garland g3"></div>
+<button class="ornament gold o1" data-kind="ornament" aria-label="Abrir mensagem do enfeite 1"></button>
+<button class="ornament red o2" data-kind="ornament" aria-label="Abrir mensagem do enfeite 2"></button>
+<button class="ornament blue o3" data-kind="ornament" aria-label="Abrir mensagem do enfeite 3"></button>
+<button class="ornament gold o4" data-kind="ornament" aria-label="Abrir mensagem do enfeite 4"></button>
+<button class="ornament red o5" data-kind="ornament" aria-label="Abrir mensagem do enfeite 5"></button>
+<button class="ornament blue o6" data-kind="ornament" aria-label="Abrir mensagem do enfeite 6"></button>
+<button class="ornament red o7" data-kind="ornament" aria-label="Abrir mensagem do enfeite 7"></button>
+<button class="ornament gold o8" data-kind="ornament" aria-label="Abrir mensagem do enfeite 8"></button>
+<button class="ornament blue o9" data-kind="ornament" aria-label="Abrir mensagem do enfeite 9"></button>
+<button class="ornament red o10" data-kind="ornament" aria-label="Abrir mensagem do enfeite 10"></button>
+<i class="light l1"></i><i class="light l2"></i><i class="light l3"></i><i class="light l4"></i><i class="light l5"></i><i class="light l6"></i><i class="light l7"></i>
+</div>
+<div class="snow-ground"></div>
+<div class="gifts">
+<button class="gift" data-kind="gift" aria-label="Abrir presente 1"></button>
+<button class="gift" data-kind="gift" aria-label="Abrir presente 2"></button>
+<button class="gift" data-kind="gift" aria-label="Abrir presente 3"></button>
+<button class="gift" data-kind="gift" aria-label="Abrir presente 4"></button>
+<button class="gift" data-kind="gift" aria-label="Abrir presente 5"></button>
+</div>
+</section>
+<p class="hint">TOQUE NOS ENFEITES E PRESENTES PARA DESCOBRIR UMA MENSAGEM ✨</p>
+<section class="letter">
+<h2>Uma carta para nossa família</h2>
+<p>Que neste Natal a nossa casa — e, principalmente, os nossos corações — se encham de paz, carinho e gratidão.</p>
+<p>Que nunca faltem motivos para sorrir, força para superar os dias difíceis e amor para manter nossa família unida. Que cada abraço seja sincero, cada conversa traga alegria e cada novo amanhecer renove a esperança.</p>
+<p>Desejo que Deus abençoe cada pessoa da nossa família, ilumine nossos caminhos e nos conceda saúde, proteção e muitos momentos felizes juntos.</p>
+<p class="signature">Com muito carinho, um Feliz Natal para todos nós! ❤️</p>
+</section>
+<footer>QUE A LUZ DO NATAL PERMANEÇA CONOSCO O ANO INTEIRO</footer>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card"><h3 id="modalTitle">Uma mensagem especial</h3><p id="modalText"></p><button class="close" id="close">Fechar</button></div>
+</div>
+<script>
+(() => {
+ const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d',{alpha:true});
+ let w=0,h=0,flakes=[],raf=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(105,Math.floor(w/7));flakes=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.6,v:Math.random()*.65+.25,s:Math.random()*.45+.15,a:Math.random()*.55+.25}));}
+ function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,255,245,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();if(!reduced){f.y+=f.v;f.x+=Math.sin(f.y*.012)*f.s;if(f.y>h+4){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;}}if(!reduced)raf=requestAnimationFrame(draw);}
+ resize();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);resize();draw();},{passive:true});
+ const messages=[
+  ['Que a paz more aqui','Que a paz de Cristo esteja em cada lar, trazendo serenidade, união e esperança para todos nós.'],
+  ['Um presente chamado família','O melhor presente não fica embaixo da árvore: é ter pessoas queridas com quem dividir a vida.'],
+  ['Que nunca falte luz','Que mesmo nos dias nublados, a esperança brilhe dentro de cada coração.'],
+  ['Bênçãos para todos','Que Deus cuide de cada membro da nossa família, proteja nossos passos e abençoe nossos sonhos.'],
+  ['Amor que aproxima','Que a distância nunca diminua o carinho e que sempre encontremos um motivo para estar juntos.'],
+  ['Gratidão','Hoje é dia de agradecer pelas pequenas alegrias, pelos aprendizados e por quem caminha ao nosso lado.'],
+  ['Saúde e alegria','Que o novo ano traga saúde, tranquilidade, oportunidades e muitos motivos para celebrar.'],
+  ['Um desejo de Natal','Que a bondade que celebramos hoje continue presente em nossas atitudes durante todo o ano.'],
+  ['Esperança renovada','Que cada recomeço venha acompanhado de coragem, fé e confiança em dias melhores.'],
+  ['Nossa maior riqueza','Família é colo, memória e amor. Que a gente nunca deixe de cuidar desse presente.']
+ ];
+ const gifts=[
+  ['Presente de paz','Que a paz seja maior que qualquer preocupação e esteja presente em cada decisão.'],
+  ['Presente de saúde','Que não faltem saúde, cuidado e energia para viver momentos especiais.'],
+  ['Presente de união','Que a nossa família siga unida, com respeito, paciência e carinho uns pelos outros.'],
+  ['Presente de esperança','Que os sonhos encontrem caminhos e que a esperança nos acompanhe em cada passo.'],
+  ['Presente de amor','Que o amor seja sempre o laço mais forte entre nós. Feliz Natal!']
+ ];
+ const modal=document.getElementById('modal'),title=document.getElementById('modalTitle'),body=document.getElementById('modalText');
+ let index=0;
+ document.querySelectorAll('[data-kind]').forEach(el=>el.addEventListener('click',()=>{
+   const isGift=el.dataset.kind==='gift',arr=isGift?gifts:messages;
+   const item=arr[index%arr.length];index++;
+   title.textContent=item[0];body.textContent=item[1];modal.classList.add('show');document.getElementById('close').focus();
+ }));
+ function close(){modal.classList.remove('show')}
+ document.getElementById('close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
 </body>
 </html>
