@@ -230,4 +230,30 @@
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.current
+        osc.stop(audioCtx.currentTime + dur);
+        i++;
+        timer = setTimeout(step, dur * 1000 + 80);
+      }
+      step();
+    }
+
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", async () => {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      playing = !playing;
+      if (playing) {
+        musicBtn.textContent = "Pausar música";
+        playLoop();
+      } else {
+        clearTimeout(timer);
+        musicBtn.textContent = "Tocar música";
+      }
+    });
+  </script>
+</body>
+</html>
